@@ -4,7 +4,7 @@ A little 2D game where you are a bird but u can not fly u can run. do not have a
 
 Play it here:
 https://sanzuno.github.io/Tiramisu-Run/
-Made by **SANZUNO** for **Pixel**.
+Made by **SANZUNO** 
 
 ## Description
 
