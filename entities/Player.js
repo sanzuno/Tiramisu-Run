@@ -45,9 +45,13 @@ export class Player {
         collision.preventResolution()
       }
 
-      if(collision.target.is("passthrough") && isKeyDown("down")) {
+      if(collision.target.is("passthrough") && isKeyDown("s")) {
         collision.preventResolution()
       }
+            if(collision.target.is("passthrough") && isKeyDown("down")) {
+        collision.preventResolution()
+      }
+
 
     })
   }
@@ -61,6 +65,21 @@ export class Player {
   }
 
   setPlayerControls() {
+    onKeyDown("a", () => {
+      if (this.gameObj.paused) return
+      if (this.gameObj.curAnim() !== "run") this.gameObj.play("run")
+      this.gameObj.flipX = true
+      if(!this.isRespawning) this.gameObj.move(-this.speed, 0)
+        this.isMoving = true
+    })
+
+    onKeyDown("d", () => {
+      if (this.gameObj.paused) return
+      if (this.gameObj.curAnim() !== "run") this.gameObj.play("run")
+      this.gameObj.flipX = false
+      if(!this.isRespawning) this.gameObj.move(this.speed, 0)
+        this.isMoving = true
+    })
     onKeyDown("left", () => {
       if (this.gameObj.paused) return
       if (this.gameObj.curAnim() !== "run") this.gameObj.play("run")
@@ -77,7 +96,45 @@ export class Player {
         this.isMoving = true
     })
 
-    onKeyDown("space", () => {
+
+    onKeyDown("w", () => {
+      this.hasJumpOnce = true
+      if (this.gameObj.isGrounded()&& !this.isRespawning) {
+        this.gameObj.jump(this.jumpForce)
+        play("jump")
+      }
+
+      if(
+        !this.gameObj.isGrounded() &&
+        time() - this.timeSinceLastGrounded < this.coyoteLapse &&
+        !this.hasJumpOnce
+      ) {
+        this.hasJumpOnce = false
+        this.gameObj.jump(this.jumpForce)
+        play("jump")
+      }
+
+    })
+        onKeyDown("space", () => {
+      this.hasJumpOnce = true
+      if (this.gameObj.isGrounded()&& !this.isRespawning) {
+        this.gameObj.jump(this.jumpForce)
+        play("jump")
+      }
+
+      if(
+        !this.gameObj.isGrounded() &&
+        time() - this.timeSinceLastGrounded < this.coyoteLapse &&
+        !this.hasJumpOnce
+      ) {
+        this.hasJumpOnce = false
+        this.gameObj.jump(this.jumpForce)
+        play("jump")
+      }
+
+    })
+
+        onKeyDown("up", () => {
       this.hasJumpOnce = true
       if (this.gameObj.isGrounded()&& !this.isRespawning) {
         this.gameObj.jump(this.jumpForce)
@@ -97,7 +154,7 @@ export class Player {
     })
 
     onKeyRelease(() => {
-      if (isKeyReleased("right") || isKeyReleased("left")) {
+      if (isKeyReleased("d") || isKeyReleased("a") || isKeyReleased("w") || isKeyReleased("right") || isKeyReleased("left") || isKeyReleased("down") || isKeyReleased("up")) {
         this.gameObj.play("idle")
         this.isMoving = false
       }      

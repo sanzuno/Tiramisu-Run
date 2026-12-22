@@ -24,9 +24,6 @@ const scenes = {
     menu: () => {
         uiManager.displayMainMenu()
     },
-    controls: () => {
-        uiManager.displayControlsMenu()
-    },
     1: () => {
 
         setGravity(1400)
