@@ -20,6 +20,7 @@ Made by **SANZUNO**
 | Action | Input |
 | :--- | :--- |
 | Move | Arrow keys |
+|move  | W/A/S/D|
 | Jump | Space |
 
 ## Screenshots
@@ -33,3 +34,7 @@ Made by **SANZUNO**
 * Use it on web by clicking the link above
 * A desktop OS (Windows 10+, macOS, or Linux)
 * A keyboard
+### HOW TO OPEN IT OR PLAY
+* download this file and open in vscode then run
+* click this link https://sanzuno.github.io/Tiramisu-Run/
+* you can also change code by or after downloading the zip file 
